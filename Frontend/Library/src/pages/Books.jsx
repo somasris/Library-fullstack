@@ -1,81 +1,84 @@
 import { useEffect, useState } from "react";
 import API from "../api";
-import { useNavigate } from "react-router-dom";
 
 export default function Books() {
   const [books, setBooks] = useState([]);
-  const role = localStorage.getItem("role"); // "owner" or "user"
-  const navigate = useNavigate();
+  const [title, setTitle] = useState("");
+  const [author, setAuthor] = useState("");
+  const [category, setCategory] = useState("");
+  const [editId, setEditId] = useState(null);
 
-  // Fetch all books from backend
+  const role = localStorage.getItem("role");
+
   const fetchBooks = async () => {
-    try {
-      const res = await API.get("/books/getbook"); // Backend: /api/books/getbook
-      setBooks(res.data); // res.data should be array of books
-    } catch (err) {
-      console.log(err);
-      alert("Error fetching books");
-    }
+    const res = await API.get("/books/getbook");
+    setBooks(res.data);
   };
 
   useEffect(() => {
     fetchBooks();
   }, []);
 
-  // Delete book by ID
-  const deleteBook = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this book?")) return;
+  const logout = () => {
+    localStorage.clear();
+    window.location.reload();
+  };
 
-    try {
-      await API.delete(`/books/deletebook/${id}`);
-      alert("Book deleted successfully");
-      fetchBooks(); // refresh list
-    } catch (err) {
-      console.log(err);
-      alert("Error deleting book");
-    }
+  const addBook = async (e) => {
+    e.preventDefault();
+    await API.post("/books/addbook", { title, author, category });
+    alert("Book added");
+    setTitle(""); setAuthor(""); setCategory("");
+    fetchBooks();
+  };
+
+  const editBook = (book) => {
+    setEditId(book.id);
+    setTitle(book.title);
+    setAuthor(book.author);
+    setCategory(book.category);
+  };
+
+  const updateBook = async (e) => {
+    e.preventDefault();
+
+    await API.put(`/books/updatebook/${editId}`, {
+      title,
+      author,
+      category,
+    });
+
+    alert("Updated");
+    setEditId(null);
+    setTitle(""); setAuthor(""); setCategory("");
+    fetchBooks();
   };
 
   return (
     <div>
       <h2>Library Books</h2>
+      <button onClick={logout}>Logout</button>
 
-      {/* Add Book button only for owner */}
       {role === "owner" && (
-        <button onClick={() => navigate("/books/createbook")}>Add Book</button>
+        <form onSubmit={editId ? updateBook : addBook}>
+          <input value={title} onChange={e=>setTitle(e.target.value)} placeholder="Title" />
+          <input value={author} onChange={e=>setAuthor(e.target.value)} placeholder="Author" />
+          <input value={category} onChange={e=>setCategory(e.target.value)} placeholder="Category" />
+
+          <button type="submit">{editId ? "Update" : "Add"}</button>
+        </form>
       )}
 
-      <div style={{ marginTop: "20px" }}>
-        {books.length === 0 ? (
-          <p>No books available</p>
-        ) : (
-          books.map((book) => (
-            <div
-              key={book.id} // Use book.id from MySQL
-              style={{
-                border: "1px solid #ccc",
-                padding: "10px",
-                marginBottom: "10px",
-              }}
-            >
-              <strong>{book.title}</strong> <em>({book.category})</em>
-
-              {/* Owner buttons */}
-              {role === "owner" && (
-                <div style={{ marginTop: "10px" }}>
-                  <button
-                    onClick={() => navigate(`/books/updatebook/${book.id}`)}
-                    style={{ marginRight: "10px" }}
-                  >
-                    Edit
-                  </button>
-                  <button onClick={() => deleteBook(book.id)}>Delete</button>
-                </div>
-              )}
-            </div>
-          ))
-        )}
-      </div>
+      {books.map(book => (
+        <div key={book.id}>
+          {book.title} - {book.author} ({book.category})
+          {role==="owner" && (
+            <>
+              <button onClick={()=>editBook(book)}>Edit</button>
+            </>
+          )}
+        </div>
+      ))}
     </div>
   );
 }

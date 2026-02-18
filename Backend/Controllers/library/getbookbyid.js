@@ -2,7 +2,7 @@ import db from '../../Config/db.js';
 
 export const getbook =  (req,res) => {
     const {id} = req.params;
-    const sql = "SELECT * FROM lib_books WHERE id=?";
+    const sql = "SELECT * FROM books WHERE id=?";
     db.query(sql, [id], (err,result) => {
         if(err){
             console.error("Error in fetching the book",err);

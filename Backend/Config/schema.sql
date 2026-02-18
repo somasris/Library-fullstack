@@ -2,13 +2,13 @@ create database if not exists library_db;
 
 use library_db;
 
-create table lib_books(
+create table books(
     id int auto_increment primary key,
     category varchar(255) not null,
     title varchar(255) not null
 );
 
-insert into lib_books (category, title) values
+insert into books (category, title) values
 ('horror', 'Dracula'),
 ('horror', 'Frankenstein'),
 ('fantasy', 'Harry Potter'),

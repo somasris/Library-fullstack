@@ -1,21 +1,28 @@
-import db from '../../Config/db.js';
+import db from "../../Config/db.js";
 
-export const updatebook = (req,res) => {
-    const{id} = req.params;
-    const{category, title}= req.body;
-    
-    const sql = "UPDATE lib_books SET category=? title=? WHERE id=?";
+export const updatebook = (req, res) => {
+  const { id } = req.params;
+  const { title, author, category } = req.body;
 
-    db.query(sql, [category,title,id], (err,result) => {
-        if(err) {
-            console.error("Error in updating the books:", err);
-            return res.status(500).send("Error in updating the books");
-        }
+  const sql = `
+    UPDATE books 
+    SET title=?, author=?, category=? 
+    WHERE id=?
+  `;
 
-        if(result.affectedRows === 0) {
-            return res.status(404).send("Book not found");
-        }
+  db.query(sql, [title, author, category, id], (err, result) => {
+    if (err) {
+      console.log("Update Error:", err);
+      return res.status(500).json(err);
+    }
 
-        res.status(200).send("Book successfully updated");
-    });
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ msg: "Book not found" });
+    }
+
+    res.json({ msg: "Book Updated Successfully" });
+  });
+  console.log("REQ BODY =", req.body);
+  console.log("ID =", req.params.id);
+
 };

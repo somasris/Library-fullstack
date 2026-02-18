@@ -5,16 +5,12 @@ import Books from "./pages/Books";
 export default function App() {
 
   const [auth, setAuth] = useState(
-    !!localStorage.getItem("token")
+    !!localStorage.getItem("token")   // 👈 IMPORTANT
   );
 
   return (
     <div>
-      {auth ? (
-        <Books />
-      ) : (
-        <Login setAuth={setAuth} />
-      )}
+      {auth ? <Books /> : <Login setAuth={setAuth} />}
     </div>
   );
 }
