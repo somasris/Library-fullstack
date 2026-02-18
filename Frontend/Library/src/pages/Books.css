@@ -1,0 +1,250 @@
+/* ================= THEME VARIABLES ================= */
+:root {
+  --bg: #f9fafb;
+  --card-bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+  --danger: #dc2626;
+  --success: #16a34a;
+}
+
+.dark {
+  --bg: #0b0f19;
+  --card-bg: #111827;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --border: #1f2937;
+  --primary: #3b82f6;
+  --danger: #ef4444;
+  --success: #22c55e;
+}
+
+/* ================= GLOBAL ================= */
+* {
+  box-sizing: border-box;
+  transition: background-color 0.4s ease, color 0.4s ease, border 0.4s ease, box-shadow 0.4s ease;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", system-ui, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= CONTAINER ================= */
+.library-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: var(--card-bg);
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+}
+
+.dark .library-container {
+  box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+}
+
+/* ================= HEADER ================= */
+.library-container h2 {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* ================= BUTTON BASE ================= */
+button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+/* Logout */
+.logout-btn {
+  background: var(--danger);
+  color: white;
+  float: right;
+}
+
+/* Add / Update / Cancel */
+.add-btn {
+  background: var(--primary);
+  color: white;
+}
+
+.update-btn {
+  background: var(--success);
+  color: white;
+}
+
+.cancel-btn {
+  background: var(--danger);
+  color: white;
+}
+
+/* Action buttons */
+.edit-btn {
+  background: var(--primary);
+  color: white;
+}
+
+.delete-btn {
+  background: var(--danger);
+  color: white;
+}
+
+button:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+/* ================= DARK MODE TOGGLE SWITCH ================= */
+.dark-toggle-btn {
+  position: relative;
+  width: 60px;
+  height: 30px;
+  border-radius: 30px;
+  background: #e5e7eb;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  padding: 0;
+  margin-left: 10px;
+}
+
+/* Circle knob */
+.dark-toggle-btn::before {
+  content: "☀";
+  position: absolute;
+  top: 3px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: 0.4s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* DARK MODE SWITCH */
+.dark .dark-toggle-btn {
+  background: var(--primary);
+}
+
+.dark .dark-toggle-btn::before {
+  content: "🌙";
+  transform: translateX(30px);
+  background: #111827;
+  color: white;
+}
+
+/* ================= FORM ================= */
+.book-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.book-form input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.book-form input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.15);
+}
+
+/* ================= BOOK CARD ================= */
+.book-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  transition: 0.25s ease;
+}
+
+.dark .book-card {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 15px var(--primary);
+}
+
+/* Book text */
+.book-card b {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.book-card {
+  color: var(--muted);
+}
+
+/* ================= BOOK ACTIONS ================= */
+.book-actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+/* ================= HR ================= */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+/* ================= MOBILE RESPONSIVE ================= */
+@media (max-width: 600px) {
+  .library-container {
+    padding: 18px;
+    margin: 15px;
+  }
+
+  .book-form {
+    grid-template-columns: 1fr;
+  }
+
+  .logout-btn {
+    float: none;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .dark-toggle-btn {
+    display: block;
+    margin: 10px auto;
+  }
+
+  .book-actions {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}

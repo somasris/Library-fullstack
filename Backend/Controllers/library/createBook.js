@@ -1,3 +1,4 @@
+import db from "../../Config/db.js";
 export const createBook = (req, res) => {
   const { title, author, category, publication_year, isbn } = req.body;
 

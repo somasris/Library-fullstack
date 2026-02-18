@@ -6,9 +6,10 @@ import bookRoutes from "./Routes/bookRoutes.js";
 
 const app = express();
 
+// ✅ Fix CORS to allow frontend port
 app.use(cors({
-  origin: "http://localhost:5000",
-  credentials: true
+  origin: "http://localhost:5173", // frontend port
+  credentials: true, // if you plan to send cookies, optional
 }));
 
 app.use(express.json());

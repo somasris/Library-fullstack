@@ -1,3 +1,4 @@
+import db from "../../Config/db.js";
 export const getallbook = (req, res) => {
   const sql = "SELECT * FROM books";
 
