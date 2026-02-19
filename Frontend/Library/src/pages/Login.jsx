@@ -61,7 +61,16 @@ export default function Login({ setAuth }) {
 
         <button onClick={login}>Login</button>
 
-        
+        {/* ✅ SIGNUP BUTTON */}
+        <p className="signup-text">
+          New user? 
+          <span 
+            className="signup-link"
+            onClick={() => window.location.href = "/signup"}
+          >
+            Create Account
+          </span>
+        </p>
 
       </div>
     </div>
